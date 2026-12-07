@@ -1,6 +1,6 @@
 {
   "config": {
-    "players": 30,
+    "players": 25,
     "weeks": 40,
     "seed": 2026
   },
