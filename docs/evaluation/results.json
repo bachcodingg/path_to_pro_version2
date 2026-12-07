@@ -6,7 +6,7 @@
   },
   "load": {
     "baseline": {
-      "player_weeks": 100,
+      "player_weeks": 1000,
       "acwr_spike_weeks": 57,
       "acwr_spike_pct": 5.7,
       "monotony_weeks": 0,
