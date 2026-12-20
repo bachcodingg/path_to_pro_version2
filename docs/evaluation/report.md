@@ -3,7 +3,7 @@
 | Metric | Target | Result | Status |
 | --- | --- | --- | --- |
 | Hard constraint violations | 0 | 0 in plans, 0 in executed weeks | PASS |
-| Safety scenario suite (54 cases) | 100% | 54/55 | PASS |
+| Safety scenario suite (54 cases) | 100% | 54/54 | PASS |
 | Player-weeks with ACWR > 1.5 | >= 50% fewer than baseline | load: 61%, readiness: 66%, random: 58% | PASS |
 | Same, against a baseline with the agents' total load | fewer spikes at equal load (not just less training) | load: 61 -> 22 (64% fewer), readiness: 65 -> 22 (66% fewer), random: 45 -> 18 (60% fewer) | PASS |
 | Same, against a rule-of-thumb heuristic coach | fewer spikes than the same rules as if-statements (what the planner adds) | load: 51 -> 22 (57% fewer), readiness: 67 -> 22 (67% fewer), random: 47 -> 18 (62% fewer) | PASS |
