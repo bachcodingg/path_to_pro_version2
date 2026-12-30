@@ -9,8 +9,8 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - run: pip install -e ".[dev]"
@@ -29,8 +29,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -44,22 +44,23 @@ jobs:
     runs-on: ubuntu-24.04
     needs: [backend, frontend]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - run: pip install -e "./backend[dev]"
       - run: cd frontend && npm ci && npx playwright install --with-deps chromium
       - name: End-to-end tests (Playwright starts the API and web app)
         run: mkdir -p docs/screenshots && cd frontend && npx playwright test
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: playwright
           path: frontend/test-results
+          if-no-files-found: ignore # only failed tests leave files here
 
   container:
     # The deployment image (root Dockerfile) on PostgreSQL, tested end to end.
@@ -76,7 +77,7 @@ jobs:
         options: >-
           --health-cmd "pg_isready -U pathtopro" --health-interval 3s --health-retries 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: docker build -t pathtopro .
       - name: Start container (production mode, demo data auto-seeded)
         run: |
@@ -87,7 +88,7 @@ jobs:
           done
           curl -sf 127.0.0.1:8080/api/health
           test "$(curl -s -o /dev/null -w '%{http_code}' -X POST 127.0.0.1:8080/api/demo/seed)" = 403
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
       - run: cd frontend && npm ci && npx playwright install --with-deps chromium
@@ -99,7 +100,7 @@ jobs:
   security:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
       - name: Semgrep
@@ -115,6 +116,6 @@ jobs:
           ignore-unfixed: true
           exit-code: "1"
       - name: gitleaks
-        uses: gitleaks/gitleaks-action@v2.3.9
+        uses: gitleaks/gitleaks-action@v3.0.0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
