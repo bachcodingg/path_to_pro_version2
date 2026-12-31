@@ -1,7 +1,7 @@
 # Apple Watch and Apple Health
 
 Apple Health has no web API: health data stays on the iPhone unless something on the
-phone sends it. PathToPro supports one ways today and documents a third.
+phone sends it. PathToPro supports two ways today and documents a third.
 
 | Route | How | Needs |
 | --- | --- | --- |
