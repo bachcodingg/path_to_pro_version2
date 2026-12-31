@@ -1,6 +1,6 @@
 # Architecture
 
- Python backend, one React frontend, one database. `docker compose up --build`
+One Python backend, one React frontend, one database. `docker compose up --build`
 runs everything (PostgreSQL, API, web) and seeds the synthetic demo season.
 
 ```
